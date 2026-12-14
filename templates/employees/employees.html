@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de Empleados</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body class="employees-page">
+    <div class="container">
+      <a
+        class="btn comeback"
+        href="{{ url_for('routes_employees.employees_main') }}"
+      >
+        &larr; Volver
+      </a>
+      <h2>Lista de Empleados</h2>
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="flash-container-list">
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %}
+
+      <a
+        class="btn create"
+        href="{{ url_for('routes_employees.create_employee') }}"
+      >
+        + Agregar Nuevo Empleado
+      </a>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for employee in employees %}
+          <tr>
+            <td>{{ employee.id }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.surname }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.role }}</td>
+            <td>
+              <a
+                class="btn edit"
+                href="{{ url_for('routes_employees.edit_employee', employee_id=employee.id) }}"
+                >Editar</a
+              >
+              <form
+                method="POST"
+                action="{{ url_for('routes_employees.delete_employee', employee_id=employee.id) }}"
+                style="display: inline"
+                onsubmit="return confirm('¿Estás seguro de que quieres eliminar a {{ employee.name }}?');"
+              >
+                <button type="submit" class="btn delete">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+      //Este script hace que los mensajes flash desaparezcan
+      document.addEventListener("DOMContentLoaded", function () {
+        const flashContainer = document.querySelector(".flash-container-list");
+
+        if (flashContainer) {
+          const displayTime = 3000;
+          setTimeout(() => {
+            flashContainer.style.opacity = "0";
+          }, displayTime);
+          flashContainer.addEventListener("transitionend", () => {
+            flashContainer.remove();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

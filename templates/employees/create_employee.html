@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create employee</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body class="create-employee-page">
+    {% block content %}
+
+    <div class="form-wrapper">
+      <!-- 🔽 Bloque de mensajes flash -->
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %}
+      <!-- 🔼 Fin bloque -->
+
+      {% if error %}
+      <p style="color: red">{{ error }}</p>
+      {% endif %}
+
+      <form
+        method="post"
+        action="{{ url_for('routes_employees.create_employee') }}"
+      >
+        <h2>Create Employee</h2>
+
+        <label for="name">Nombre:</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="surname">Apellido:</label>
+        <input type="text" id="surname" name="surname" required />
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="password">Contraseña:</label>
+        <input type="password" id="password" name="password" required />
+
+        <label for="role">Rol:</label>
+        <select id="role" name="role" required>
+          <option value="Empleado">Empleado</option>
+          <option value="Administrador">Administrador</option>
+        </select>
+
+        <div class="button-group">
+          <button type="submit">Crear</button>
+          <a href="{{ url_for('routes_employees.get_employees') }}">Cancelar</a>
+        </div>
+      </form>
+    </div>
+
+    {% endblock %}
+  </body>
+</html>

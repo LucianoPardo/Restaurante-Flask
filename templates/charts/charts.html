@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gráfico de Ventas</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f3f4f6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px;
+        /* ✅ Cambio: Añadimos un margen superior para que el botón no se pegue al borde */
+        padding-top: 50px;
+      }
+
+      h2 {
+        /* Agregamos un margen superior al título para separarlo del botón */
+        margin-top: 20px;
+        margin-bottom: 25px; /* Mantener la separación con el gráfico */
+        color: #333333;
+        font-weight: 700;
+      }
+
+      canvas {
+        max-width: 700px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn.comeback {
+        color: #3f51b5;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 10px 18px; /* Un poco más de padding lateral para que se vea mejor */
+        border: 2px solid #c5cae9;
+        background-color: white;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        display: inline-block;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+        /* ✅ Cambio: Agregamos margen inferior para separarlo del H2 */
+        margin-bottom: 25px;
+      }
+
+      .btn.comeback:hover {
+        background-color: #e8eaf6;
+        border-color: #3f51b5;
+        box-shadow: 0 4px 10px rgba(63, 81, 181, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      class="btn comeback"
+      href="{{ url_for('routes_employees.employees_main') }}"
+    >
+      &larr; Volver
+    </a>
+
+    <h2>Gráfico de Ventas por Mes</h2>
+    <canvas id="salesChart"></canvas>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const ctx = document.getElementById('salesChart').getContext('2d');
+
+        const labels = {{ labels | tojson | safe }};
+        const data = {{ data | tojson | safe }};
+
+        console.log('labels ->', labels);
+        console.log('data ->', data);
+
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'Monto de Ventas',
+              data: data,
+              borderWidth: 2,
+              backgroundColor: 'rgba(54, 162, 235, 0.5)',
+              borderColor: 'rgba(54, 162, 235, 1)'
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: { beginAtZero: true }
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "users/layout_client.html" %} {% block content %}
+
+<div class="menu-grid">
+  <div class="menu-card">
+    <a href="">
+      <div>
+        <img
+          src="{{ url_for('static', filename='img/postres/flan.jpg') }}"
+          alt="Flan"
+        />
+      </div>
+    </a>
+    <p>Flan</p>
+  </div>
+
+  <div class="menu-card">
+    <a href="">
+      <img
+        src="{{ url_for('static', filename='img/postres/helado.jpg') }}"
+        alt="Helado"
+      />
+    </a>
+    <p>Helado</p>
+  </div>
+
+  <div class="menu-card">
+    <a href="">
+      <img
+        src="{{ url_for('static', filename='img/postres/torta.jpg') }}"
+        alt="Torta"
+      />
+    </a>
+    <p>Torta</p>
+  </div>
+</div>
+{% endblock %}

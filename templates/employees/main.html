@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de Control | Restaurant Management</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body class="dashboard-page">
+    <header class="dashboard-header">
+      <h1 class="header-title">Restaurant Management</h1>
+      <a href="{{ url_for('routes_auth.logout') }}" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i>
+        Cerrar Sesión
+      </a>
+    </header>
+
+    <main class="dashboard-main">
+      <div class="main-content">
+        <h2 class="main-title">¿Qué deseas gestionar?</h2>
+
+        <div class="grid-container">
+          <a
+            href="{{ url_for('routes_employees.get_employees') }}"
+            class="card"
+          >
+            <div class="icon"><i class="fas fa-users"></i></div>
+            <p class="card-text">Gestionar Empleados</p>
+          </a>
+
+          <a href="{{ url_for('routes_supplies.get_supplies') }}" class="card">
+            <div class="icon"><i class="fas fa-warehouse"></i></div>
+            <p class="card-text">Inventario</p>
+          </a>
+
+          <a
+            href="{{ url_for('routes_sells.get_sells_data') }}"
+            class="card card-reports"
+          >
+            <div class="icon"><i class="fas fa-chart-line"></i></div>
+            <p class="card-text">Reportes de Ventas</p>
+          </a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

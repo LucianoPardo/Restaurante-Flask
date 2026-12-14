@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Listado de Insumos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="supplies-page">
+    <div class="container">
+        <a
+        class="btn comeback"
+        href="{{ url_for('routes_employees.employees_main') }}"
+      >
+        &larr; Volver
+      </a>
+        <h1>Listado de Insumos</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container-list">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="categorias">
+            <form method="GET" action="{{ url_for('routes_supplies.get_supplies') }}">
+                <button 
+                    type="submit" 
+                    name="category" 
+                    value="Todos"
+                    {% if not category_selected or category_selected == "Todos" %}class="activo"{% endif %}
+                >
+                    Todos
+                </button>
+
+                {% for cat in categories %}
+                    <button 
+                        type="submit" 
+                        name="category" 
+                        value="{{ cat }}"
+                        {% if category_selected == cat %}class="activo"{% endif %}
+                    >
+                        {{ cat }}
+                    </button>
+                {% endfor %}
+            </form>
+        </div>
+        
+        <a class="btn create" href="{{ url_for('routes_supplies.create_supply') }}">
+            + Agregar Nuevo Insumo
+        </a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Cantidad</th>
+                    <th>Precio de Compra</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for supply in supplies %}
+                    <tr>
+                        <td>{{ supply.id }}</td>
+                        <td>{{ supply.name }}</td>
+                        <td>{{ supply.category }}</td>
+                        <td>{{ supply.quantity }}</td>
+                        <td>${{ supply.price }}</td>
+                        <td>
+                            <a class="btn edit" href="{{ url_for('routes_supplies.update_supply', supply_id=supply.id) }}">Editar</a>
+                            <form
+                                method="POST"
+                                action="{{ url_for('routes_supplies.delete_supply', supply_id=supply.id) }}"
+                                style="display: inline"
+                                onsubmit="return confirm('¿Estás seguro de que quieres eliminar {{ supply.name }}?');"
+                            >
+                                <button type="submit" class="btn delete">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const flashContainer = document.querySelector(".flash-container-list");
+
+            if (flashContainer) {
+                const displayTime = 3000;
+                flashContainer.style.transition = "opacity 0.5s ease-in-out"; 
+                setTimeout(() => {
+                    flashContainer.style.opacity = "0";
+                }, displayTime);  
+
+                flashContainer.addEventListener("transitionend", () => {
+                    if (flashContainer.style.opacity === '0') {
+                        flashContainer.remove();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

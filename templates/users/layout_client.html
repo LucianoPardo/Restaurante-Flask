@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title or "Dashboard" }}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style_users.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">NOMBRE RESTAURANTE</div>
+      <nav>
+        <a href="/">INICIO</a>
+        <a href="/">MENÚ</a>
+        <a href="{{ url_for('routes_users.mis_reservas') }}">RESERVAS</a>
+        <a href="{{ url_for('routes_users.perfil') }}">MI CUENTA</a>
+      </nav>
+      <div class="user">
+        Hola, <span>{{ user.name }}</span>
+        <a href="{{ url_for('routes_auth.logout') }}"><p>Cerrar Sesion</p></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="banner">
+        <div class="banner-text">
+          <h1>EXPERIENCIAS GASTRONÓMICAS</h1>
+          <button>EXPLORAR MENÚ</button>
+        </div>
+      </section>
+      {% block main_content %}
+      <section class="content">
+        <div class="menu-section">
+          <h2>NUESTRO MENÚ</h2>
+          <div class="menu-items">
+            <div class="item">
+              <img
+                src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092"
+                alt="Plato principal"
+              />
+              <p>PLATO PRINCIPAL</p>
+            </div>
+            <div class="item">
+              <img
+                src="{{ url_for('static', filename='img/bebidas/vino2.jpg') }}"
+                alt="Pasta"
+              />
+              <p>BEBIDAS</p>
+            </div>
+            <div class="item">
+              <img
+                src="{{ url_for('static', filename='img/postres/flan.jpg') }}"
+                alt="Postre"
+              />
+              <p>POSTRE</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="card reserva">
+            <h3>RESERVAR UNA MESA</h3>
+            <form action="/reservar" method="POST">
+              <label for="date">Fecha:</label>
+              <input type="date" name="fecha" />
+              <label for="numero_personas">Número de personas:</label>
+              <input
+                type="number"
+                name="numero_personas"
+                min="1"
+                max="10"
+                value="1"
+              />
+              <label for="comentario">Comentarios (Opcional):</label>
+              <textarea
+                placeholder="Ej: Mesa cerca de la ventana"
+                name="comentario"
+              ></textarea>
+              <button type="submit">CONFIRMAR RESERVA</button>
+            </form>
+          </div>
+        </aside>
+      </section>
+    </main>
+    {% endblock %}
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Supply</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body class="edit-supply-page">
+    {% block content %} {% with messages =
+    get_flashed_messages(with_categories=true) %} {% if messages %}
+    <div class="flash-container">
+      {% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %} {% endwith %}
+
+    <form
+      method="post"
+      action="{{ url_for('routes_supplies.update_supply', supply_id=supply.id) }}"
+    >
+      <h2>Editar Insumo</h2>
+      <label>Nombre del Insumo</label>
+      <input type="text" name="name" value="{{ supply.name }}" required />
+
+      <label for="category">Categoría:</label>
+      <select id="category" name="category" required>
+        {% for cat in categories %}
+        <option value="{{ cat }}">{{ cat }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Cantidad</label>
+      <input
+        type="number"
+        name="quantity"
+        value="{{ supply.quantity }}"
+        required
+      />
+
+      <label>Precio</label>
+      <input
+        type="number"
+        step="any"
+        min="0"
+        name="price"
+        value="{{ supply.price }}"
+        required
+      />
+
+      <div class="button-group">
+        <button type="submit">Guardar cambios</button>
+        <a href="{{ url_for('routes_supplies.get_supplies') }}">Cancelar</a>
+      </div>
+    </form>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const flashContainer = document.querySelector(".flash-container");
+
+        if (flashContainer) {
+          const displayTime = 3000; // 3 segundos
+          setTimeout(() => {
+            flashContainer.style.opacity = "0";
+          }, displayTime);
+
+          flashContainer.addEventListener("transitionend", () => {
+            if (flashContainer.style.opacity === "0") {
+              flashContainer.remove();
+            }
+          });
+        }
+      });
+    </script>
+    {% endblock %}
+  </body>
+</html>

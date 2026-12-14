@@ -1,0 +1,55 @@
+{% extends "users/layout_client.html" %} {% block main_content %}
+
+<div class="perfil-container">
+  <div class="perfil-card reserva">
+    <h2>Mis Reservas</h2>
+    {% if reservas %}
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Personas</th>
+          <th>Comentario</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for reserva in reservas %}
+        <tr>
+          <td>{{ reserva.fecha }}</td>
+          <td>{{ reserva.numero_personas }}</td>
+          <td>{{ reserva.comentario or '-' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No tienes reservas aún.</p>
+    {% endif %}
+  </div>
+  <aside class="sidebar">
+    <div class="mis_reservas">
+      <div class="card reserva">
+        <h3>RESERVAR UNA MESA</h3>
+        <form action="/reservar" method="POST">
+          <label for="date">Fecha:</label>
+          <input type="date" name="fecha" />
+          <label for="numero_personas">Número de personas:</label>
+          <input
+            type="number"
+            name="numero_personas"
+            min="1"
+            max="10"
+            value="1"
+          />
+          <label for="comentario">Comentarios (Opcional):</label>
+          <textarea
+            placeholder="Ej: Mesa cerca de la ventana"
+            name="comentario"
+          ></textarea>
+          <button type="submit">CONFIRMAR RESERVA</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+  {% endblock %}
+</div>
